@@ -91,3 +91,6 @@ if(fs.existsSync(af)){let h=fs.readFileSync(af,"utf8");h=insert(h,'data-autore-2
 for(const f of walk(OUT)){if(!f.endsWith(".html"))continue;let h=fs.readFileSync(f,"utf8");h=h.replaceAll(B+"/og-cover.svg",B+"/logo-square.png").replaceAll("/og-cover.svg","/logo-square.png");if(!h.includes('data-logo-fix="1"'))h=h.includes("</head>")?h.replace("</head>",headFix+"</head>"):headFix+h;fs.writeFileSync(f,h);}
 if(origLogo){write("logo.png",origLogo);write("logo-square.png",origLogo);write("icon-512.png",origLogo);write("icon-192.png",origLogo);write("favicon.png",origLogo);write("apple-touch-icon.png",origLogo);write("favicon.ico",origLogo);}
 const finalLocs=[...new Set([...srcLocs,...A.map(a=>url(a))])];write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+finalLocs.map(u=>{const a=A.find(x=>url(x)===u);return "<url><loc>"+u+"</loc><lastmod>"+(a?iso(a):"2026-12-28T17:00:00+01:00")+"</lastmod></url>";}).join("")+"</urlset>");console.log("archivio ripristinato",srcLocs.length,"sitemap finale",finalLocs.length);
+
+for(const f of walk(OUT)){if(!f.endsWith(".html"))continue;let h=fs.readFileSync(f,"utf8");h=h.replace(/<meta[^>]*hT0Cw3B6XU9K2b8sL5vQqYpN7rJ4wZxA1cE6gH8jK3m[^>]*>/g,"");fs.writeFileSync(f,h);}console.log("token cucigerma rimosso");
+
