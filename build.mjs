@@ -39,7 +39,7 @@ for(const loc of locs){if(!loc.startsWith(B))continue;const p=new URL(loc).pathn
 for(const p of assets){const data=await get(B+p);if(data)write(p.slice(1),data);}
 A.forEach((a,i)=>{write("images/"+a.slug+".png",png(i));write(a.s+"/"+a.slug+"/index.html",article(a,i));});
 const style='<style>.edizione{max-width:1180px;margin:24px auto;padding:0 20px;font-family:Georgia,serif}.edizione .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.edizione .card img{width:100%;height:auto}.edizione .card a{color:#0b2a4a;text-decoration:none}.edizione .kicker{color:#b22234;font-family:Arial,sans-serif;font-weight:700;text-transform:uppercase;font-size:12px}</style>';
-let home=fs.readFileSync(path.join(OUT,"index.html"),"utf8");
+console.log("locs",locs.length,"dist",fs.readdirSync(OUT));if(!fs.existsSync(path.join(OUT,"index.html"))){const hb=await get(B+"/");if(hb)write("index.html",hb);}let home=fs.readFileSync(path.join(OUT,"index.html"),"utf8");
 home=insert(home,'data-edizione="2026-12-28"',style+'<section class="edizione" data-edizione="2026-12-28"><h2>Ultime notizie · 28 dicembre 2026</h2><div class="grid">'+cards(A)+'</div></section>');
 write("index.html",home);
 for(const s of [...new Set(A.map(a=>a.s))]){const f=path.join(OUT,s,"index.html");if(fs.existsSync(f)){let h=fs.readFileSync(f,"utf8");h=insert(h,'data-sezione-20261228="'+s+'"',style+'<section class="edizione" data-sezione-20261228="'+s+'"><h2>Aggiornamenti del 28 dicembre 2026</h2><div class="grid">'+cards(A.filter(a=>a.s===s))+'</div></section>');write(s+"/index.html",h);}}
