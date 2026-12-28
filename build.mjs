@@ -21,7 +21,7 @@ const url=a=>B+"/"+a.s+"/"+a.slug+"/";
 const img=a=>B+"/images/"+a.slug+".png";
 const iso=a=>"2026-12-28T"+a.h+":00+01:00";
 const rfc=a=>new Date(iso(a)).toUTCString();
-async function get(u){try{const r=await fetch(u,{headers:{"user-agent":"ERNotizieNewsBuild/1.0"}});if(!r.ok)return null;return Buffer.from(await r.arrayBuffer());}catch(e){return null;}}
+async function get(u){try{const r=await fetch(u,{headers:{"user-agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"}});if(!r.ok){console.log("GET",u,r.status);return null;}return Buffer.from(await r.arrayBuffer());}catch(e){return null;}}
 function write(p,data){const f=path.join(OUT,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,data);}
 const CRC=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;CRC[n]=c>>>0;}
 function crc(buf){let c=0xffffffff;for(const b of buf)c=CRC[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
