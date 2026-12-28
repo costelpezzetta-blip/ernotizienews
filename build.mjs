@@ -77,3 +77,6 @@ console.log("logo quadrato, favicon e site name aggiornati");
 
 const origLogo=await get(SRC+"/logo.png");if(origLogo){write("logo.png",origLogo);write("logo-square.png",origLogo);write("icon-512.png",origLogo);console.log("logo originale 512 ripristinato");}
 
+
+if(origLogo){write("icon-192.png",origLogo);write("favicon.png",origLogo);write("apple-touch-icon.png",origLogo);write("favicon.ico",origLogo);}
+
