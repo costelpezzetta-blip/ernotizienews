@@ -60,3 +60,5 @@ let robots=fs.existsSync(path.join(OUT,"robots.txt"))?fs.readFileSync(path.join(
 for(const line of ["Sitemap: "+B+"/sitemap.xml","Sitemap: "+B+"/news-sitemap.xml"])if(!robots.includes(line))robots+="\n"+line+"\n";
 write("robots.txt",robots);
 console.log("Articoli pubblicati:",A.length,"URL copiati:",locs.length);
+
+write("sitemap-index.xml",'<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>'+B+'/sitemap.xml</loc><lastmod>2026-12-28T17:00:00+01:00</lastmod></sitemap><sitemap><loc>'+B+'/news-sitemap.xml</loc><lastmod>2026-12-28T17:00:00+01:00</lastmod></sitemap></sitemapindex>');
