@@ -80,3 +80,5 @@ const origLogo=await get(SRC+"/logo.png");if(origLogo){write("logo.png",origLogo
 
 if(origLogo){write("icon-192.png",origLogo);write("favicon.png",origLogo);write("apple-touch-icon.png",origLogo);write("favicon.ico",origLogo);}
 
+
+const allLocs=[...new Set([...locs,...A.map(a=>url(a))])];write("sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+allLocs.map(u=>{const a=A.find(x=>url(x)===u);return "<url><loc>"+u+"</loc><lastmod>"+(a?iso(a):"2026-12-28T17:00:00+01:00")+"</lastmod></url>";}).join("")+"</urlset>");console.log("sitemap rigenerata",allLocs.length);
