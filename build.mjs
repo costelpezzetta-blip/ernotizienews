@@ -62,3 +62,5 @@ write("robots.txt",robots);
 console.log("Articoli pubblicati:",A.length,"URL copiati:",locs.length);
 
 write("sitemap-index.xml",'<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>'+B+'/sitemap.xml</loc><lastmod>2026-12-28T17:00:00+01:00</lastmod></sitemap><sitemap><loc>'+B+'/news-sitemap.xml</loc><lastmod>2026-12-28T17:00:00+01:00</lastmod></sitemap></sitemapindex>');
+
+const SRC="https://ernotizienews-1yckw0c6c-costelpezzetta-6964.vercel.app";const need=new Set(["/logo.png","/style.css","/styles.css","/main.css","/favicon.png","/og-cover.png","/logo.svg","/og-cover.svg"]);const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);for(const f of walk(OUT)){if(!f.endsWith(".html"))continue;const h=fs.readFileSync(f,"utf8");for(const m of h.matchAll(/(?:src|href|srcset)=["'](\/[^"'#? ]+\.(?:png|jpg|jpeg|svg|webp|ico|css|js))/g))need.add(m[1]);}for(const p of need){if(fs.existsSync(path.join(OUT,p.slice(1))))continue;const data=await get(SRC+p);if(data){write(p.slice(1),data);console.log("asset recuperato",p);}}
