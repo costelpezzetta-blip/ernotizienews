@@ -94,3 +94,5 @@ const finalLocs=[...new Set([...srcLocs,...A.map(a=>url(a))])];write("sitemap.xm
 
 for(const f of walk(OUT)){if(!f.endsWith(".html"))continue;let h=fs.readFileSync(f,"utf8");h=h.replace(/<meta[^>]*hT0Cw3B6XU9K2b8sL5vQqYpN7rJ4wZxA1cE6gH8jK3m[^>]*>/g,"");fs.writeFileSync(f,h);}console.log("token cucigerma rimosso");
 
+
+{const p=path.join(OUT,"news-sitemap.xml");if(fs.existsSync(p)){const lim=Date.now()-48*3600*1000;const seen=new Set();const blocks=(fs.readFileSync(p,"utf8").match(/<url>[\s\S]*?<\/url>/g)||[]).filter(b=>{const loc=(b.match(/<loc>([^<]+)<\/loc>/)||[])[1];const d=new Date((b.match(/<news:publication_date>([^<]+)<\/news:publication_date>/)||[])[1]);if(!loc||seen.has(loc)||isNaN(d)||d.getTime()<lim)return false;seen.add(loc);return true;});write("news-sitemap.xml",'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">'+blocks.join("")+'</urlset>');console.log("news-sitemap unici 48h:",blocks.length);}}
